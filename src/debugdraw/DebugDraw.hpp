@@ -40,7 +40,7 @@ public:
 
 private:
     DebugDraw();
-    ~DebugDraw();
+    // ~DebugDraw();
 
     DebugDraw(const DebugDraw&) = delete;
     DebugDraw& operator=(const DebugDraw&) = delete;
