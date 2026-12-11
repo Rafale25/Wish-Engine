@@ -36,6 +36,8 @@ public:
         return instance;
     }
 
+    static void shutdown();
+
 private:
     DebugDraw();
     ~DebugDraw();

@@ -9,4 +9,7 @@ void Pipeline::destroy() {
     vkDeviceWaitIdle(device);
     vkDestroyPipeline(device, pipeline, nullptr);
     vkDestroyPipelineLayout(device, layout, nullptr);
+
+    pipeline = VK_NULL_HANDLE;
+    layout = VK_NULL_HANDLE;
 }

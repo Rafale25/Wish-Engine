@@ -2,6 +2,10 @@
 #include <vk_mem_alloc.h>
 #include <cstring>
 
+UniformBuffer::~UniformBuffer() {
+    destroy();
+}
+
 void UniformBuffer::create(VkDeviceSize size) {
     for (uint32_t i = 0; i < Context::maxFramesInFlight; ++i) {
         m_shaderDataBuffers[i].create(size, VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT);
@@ -23,8 +27,8 @@ void UniformBuffer::pushConstant(VkPipelineLayout pipelineLayout, VkShaderStageF
         &m_shaderDataBuffers[ctx.getFrameIndex()].deviceAddress);
 }
 
-// void UniformBuffer::destroy() {
-    // for (auto& buffer: m_shaderDataBuffers) {
-    //     buffer.destroy();
-    // }
-// }
+void UniformBuffer::destroy() {
+    for (auto& buffer: m_shaderDataBuffers) {
+        buffer.~Buffer();
+    }
+}

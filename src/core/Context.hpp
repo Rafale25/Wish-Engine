@@ -30,6 +30,7 @@ public:
     }
 
     void init();
+    void shutdown();
     void run();
     void viewPush(View& view);
     void viewPop();
@@ -155,6 +156,7 @@ private:
     std::vector<VkImage> m_swapchainImages;
     std::vector<VkImageView> m_swapchainImageViews;
     bool m_updateSwapchain{ false };
+    bool m_initialized{ false };
 
     Slang::ComPtr<slang::IGlobalSession> m_slangGlobalSession;
     Slang::ComPtr<slang::ISession> m_slangSession;

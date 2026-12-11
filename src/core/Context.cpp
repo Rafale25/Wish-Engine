@@ -1,5 +1,6 @@
 #include "Context.hpp"
 #include "Logger.hpp"
+#include "DebugDraw.hpp"
 #include <GLFW/glfw3.h>
 
 #include "imgui.h"
@@ -25,6 +26,15 @@ inline void Context::chkSwapchain(VkResult result) {
 }
 
 Context::~Context() {
+    shutdown();
+}
+
+// Must be called before main returns
+void Context::shutdown() {
+    if (!m_initialized)
+        return;
+    m_initialized = false;
+    DebugDraw::shutdown();
     cleanup();
     glfwTerminate();
 }
@@ -190,6 +200,8 @@ void Context::initWindow() {
 void Context::cleanup() {
     chk(vkDeviceWaitIdle(m_device));
 
+    // DebugDraw::shutdown();
+
     ImGui_ImplVulkan_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
@@ -221,6 +233,9 @@ void Context::cleanup() {
     }
 
     vkDestroyInstance(m_instance, nullptr);
+
+    m_slangSession = nullptr;
+    m_slangGlobalSession = nullptr;
 }
 
 void Context::updateSwapchain() {
@@ -615,6 +630,8 @@ void Context::init() {
     initOneTimeCommand();
 
     initImgui();
+
+    m_initialized = true;
 }
 
 void Context::initImgui() {

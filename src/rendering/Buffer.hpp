@@ -6,8 +6,8 @@
 class Buffer {
 public:
     Buffer() = default;
-    // ~Buffer() = default;
-    ~Buffer() { /*destroy();*/ };
+    // ~Buffer() { /*destroy();*/ };
+    ~Buffer() { destroy(); };
 
     void create(VkDeviceSize size, VkBufferUsageFlags usage);
     void upload(const void *data, size_t size, size_t offset=0);
@@ -16,7 +16,7 @@ public:
 private:
     void destroy();
 
-    public:
+public:
     VkBuffer buffer{ VK_NULL_HANDLE };
     VmaAllocation allocation{ VK_NULL_HANDLE };
     VmaAllocationInfo allocationInfo{};

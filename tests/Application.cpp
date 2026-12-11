@@ -118,9 +118,9 @@ void App::onUpdate(double time_since_start, float dt) {
     m_camera.update(dt);
 
     glm::vec3 delta = {
-        ctx.isKeyDown(GLFW_KEY_A)            - ctx.isKeyDown(GLFW_KEY_D),
-        ctx.isKeyDown(GLFW_KEY_LEFT_CONTROL) - ctx.isKeyDown(GLFW_KEY_SPACE),
-        ctx.isKeyDown(GLFW_KEY_W)            - ctx.isKeyDown(GLFW_KEY_S)
+        ctx.isKeyDown(GLFW_KEY_A) - ctx.isKeyDown(GLFW_KEY_D),
+        ctx.isKeyDown(GLFW_KEY_Q) - ctx.isKeyDown(GLFW_KEY_E),
+        ctx.isKeyDown(GLFW_KEY_W) - ctx.isKeyDown(GLFW_KEY_S)
     };
     if (!ctx.isCursorEnabled() && !ImGui::GetIO().WantCaptureKeyboard)
         m_camera.move(delta);

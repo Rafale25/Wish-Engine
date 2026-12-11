@@ -12,5 +12,7 @@ int main() {
         ctx.run();
     }
 
+    ctx.shutdown();
+
     logD("Main end");
 }

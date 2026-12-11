@@ -32,8 +32,15 @@ DebugDraw::DebugDraw() {
         .build();
 }
 
-DebugDraw::~DebugDraw() {
-    m_pipeline.destroy();
+// DebugDraw::~DebugDraw() {
+// }
+
+void DebugDraw::shutdown() {
+    auto& instance = DebugDraw::instance();
+
+    instance.m_pipeline.destroy();
+    instance.m_uniformBuffer.destroy();
+    instance.m_vertexBuffer.~Buffer();
 }
 
 void DebugDraw::drawLine(const glm::vec3 &a, const glm::vec3 &b, const glm::vec3 &color) {
