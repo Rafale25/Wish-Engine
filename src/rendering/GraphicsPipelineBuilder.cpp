@@ -3,6 +3,7 @@
 #include "Logger.hpp"
 #include <slang.h>
 #include <slang-com-ptr.h>
+#include <filesystem>
 
 static inline void chk(VkResult result) {
 	if (result != VK_SUCCESS) {
@@ -85,8 +86,6 @@ GraphicsPipelineBuilder& GraphicsPipelineBuilder::addDynamic(VkDynamicState dyna
     return *this;
 }
 
-#include <filesystem>
-
 Pipeline GraphicsPipelineBuilder::build() {
     const Context& ctx = Context::instance();
 
@@ -95,11 +94,21 @@ Pipeline GraphicsPipelineBuilder::build() {
         exit(-1);
     }
 
+    Slang::ComPtr<slang::IBlob> diag;
     Slang::ComPtr<slang::IModule> slangModule{
-        ctx.getSlangSession()->loadModuleFromSource(m_moduleName.c_str(), m_shaderPath.c_str(), nullptr, nullptr)
+        ctx.getSlangSession()->loadModuleFromSource(m_moduleName.c_str(), m_shaderPath.c_str(), nullptr, diag.writeRef())
     };
+
+    if (diag) logE("Slang: {}", (const char*)diag->getBufferPointer());
+    if (!slangModule) { logE("Slang failed to load {}", m_shaderPath); exit(-1); }
+
     Slang::ComPtr<ISlangBlob> spirv;
-    slangModule->getTargetCode(0, spirv.writeRef());
+    Slang::ComPtr<slang::IBlob> codeDiag;
+
+    slangModule->getTargetCode(0, spirv.writeRef(), codeDiag.writeRef());
+
+    if (codeDiag) logE("Slang: {}", (const char*)codeDiag->getBufferPointer());
+    if (!spirv) { logE("Slang produced no SPIR-V for {}", m_shaderPath); exit(-1); }
 
     VkShaderModuleCreateInfo shaderModuleCI{
         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
