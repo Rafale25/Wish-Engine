@@ -1,4 +1,5 @@
 #include "geometry.hpp"
+#include <vector>
 
 // TODO: rework when implementing Meshes
 void Geometry::cube(Buffer& buffer, const glm::vec3& size, const glm::vec3& center) {
