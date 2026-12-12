@@ -9,7 +9,8 @@ public:
     // ~Buffer() { /*destroy();*/ };
     ~Buffer() { destroy(); };
 
-    void create(VkDeviceSize size, VkBufferUsageFlags usage);
+
+    void create(VkDeviceSize size, VkBufferUsageFlags bufferUsage, VmaMemoryUsage vmaUsage = VMA_MEMORY_USAGE_AUTO);
     void upload(const void *data, size_t size, size_t offset=0);
     VkDeviceSize size() const;
 
