@@ -1,6 +1,4 @@
 import packing;
-import glsl_operators_overload;
-
 struct VSInput {
     float3 pos;
     int color;
@@ -17,7 +15,7 @@ struct ShaderData {
 
 [shader("vertex")]
 VSOutput main(VSInput input, uniform ImmutablePtr<ShaderData> u) {
-    float4 pos = u.viewProjection * float4(input.pos, 1.0);
+    float4 pos = mul(u.viewProjection, float4(input.pos, 1.0));
 
     VSOutput output;
     output.pos = pos;

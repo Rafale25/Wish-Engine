@@ -1,5 +1,3 @@
-import glsl_operators_overload;
-
 struct VSInput {
     float3 Pos;
 };
@@ -35,7 +33,8 @@ VSOutput main(VSInput input, uniform ImmutablePtr<ShaderData> u) {
     viewMat[0][3] = 0.0;
     viewMat[1][3] = 0.0;
     viewMat[2][3] = 0.0;
-    output.Pos = u.projection * viewMat * float4(input.Pos.xyz, 1.0);
+    // output.Pos = u.projection * (viewMat * float4(input.Pos.xyz, 1.0));
+    output.Pos = mul(u.projection, mul(viewMat, float4(input.Pos.xyz, 1.0)));
     return output;
 }
 

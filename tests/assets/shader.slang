@@ -1,5 +1,3 @@
-import glsl_operators_overload;
-
 struct VSInput {
     float3 Pos;
     float3 Color;
@@ -36,8 +34,8 @@ VSOutput main(VSInput input, uniform ImmutablePtr<ShaderData> u, uint instanceIn
 // VSOutput main(VSInput input, uint instanceIndex: SV_VulkanInstanceID) {
     VSOutput output;
 
-    output.Pos = u.projection * u.view * float4(input.Pos.xyz, 1.0);
-    // output.Pos = mul(u.projection, mul(u.view, float4(input.Pos.xyz, 1.0)));
+    // output.Pos = u.projection * (u.view * float4(input.Pos.xyz, 1.0));
+    output.Pos = mul(u.projection, mul(u.view, float4(input.Pos.xyz, 1.0)));
     output.Color = input.Color;
     output.UV = input.UV;
 
