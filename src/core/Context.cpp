@@ -442,6 +442,7 @@ void Context::init() {
     };
 
     const VkPhysicalDeviceFeatures enabledVk10Features{
+        .multiDrawIndirect = VK_TRUE,
         .fillModeNonSolid = VK_TRUE,
         // .wideLines = VK_TRUE,
         .samplerAnisotropy = VK_TRUE,
