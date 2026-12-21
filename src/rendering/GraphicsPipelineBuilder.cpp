@@ -71,6 +71,16 @@ GraphicsPipelineBuilder& GraphicsPipelineBuilder::setDepthCompareOp(VkCompareOp 
     return *this;
 }
 
+GraphicsPipelineBuilder& GraphicsPipelineBuilder::setDepthTest(VkBool32 enabled) {
+    m_depthTestEnabled = enabled;
+    return *this;
+}
+
+GraphicsPipelineBuilder& GraphicsPipelineBuilder::setDepthWrite(VkBool32 enabled) {
+    m_depthWriteEnabled = enabled;
+    return *this;
+}
+
 GraphicsPipelineBuilder& GraphicsPipelineBuilder::setColorWriteMask(VkColorComponentFlags flags) {
     m_colorWriteMask = flags;
     return *this;
@@ -184,8 +194,8 @@ Pipeline GraphicsPipelineBuilder::build() {
 
     VkPipelineDepthStencilStateCreateInfo depthStencilState{
         .sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO,
-        .depthTestEnable = VK_TRUE,
-        .depthWriteEnable = VK_TRUE,
+        .depthTestEnable = m_depthTestEnabled,
+        .depthWriteEnable = m_depthWriteEnabled,
         .depthCompareOp = m_compareOp
     };
 

@@ -15,6 +15,7 @@ struct ShaderData {
 
 [shader("vertex")]
 VSOutput main(VSInput input, uniform ImmutablePtr<ShaderData> u) {
+    input.pos.y *= -1.0;
     float4 pos = mul(u.viewProjection, float4(input.pos, 1.0));
 
     VSOutput output;

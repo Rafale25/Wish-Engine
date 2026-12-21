@@ -21,6 +21,8 @@ public:
     GraphicsPipelineBuilder& setCullMode(VkCullModeFlags flags);
     GraphicsPipelineBuilder& setFrontFace(VkFrontFace orientation);
     GraphicsPipelineBuilder& setDepthCompareOp(VkCompareOp op);
+    GraphicsPipelineBuilder& setDepthTest(VkBool32 enabled);
+    GraphicsPipelineBuilder& setDepthWrite(VkBool32 enabled);
     GraphicsPipelineBuilder& setColorWriteMask(VkColorComponentFlags flags);
     GraphicsPipelineBuilder& addDynamic(VkDynamicState dynamicState);
     // GraphicsPipelineBuilder& setRenderingInfo(VK_FORMAT_B8G8R8A8_UNORM, VK_FORMAT_D32_SFLOAT);
@@ -37,6 +39,8 @@ private:
     VkCullModeFlags m_cullMode = VK_CULL_MODE_BACK_BIT;
     VkFrontFace m_frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE;
     VkCompareOp m_compareOp = VK_COMPARE_OP_LESS_OR_EQUAL;
+    VkBool32 m_depthTestEnabled = VK_TRUE;
+    VkBool32 m_depthWriteEnabled = VK_TRUE;
     VkColorComponentFlags m_colorWriteMask = 0xF;
 
     std::vector<VkFormat> m_colorAttachmentFormats;
