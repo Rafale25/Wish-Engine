@@ -445,9 +445,17 @@ void Context::init() {
         .fillModeNonSolid = VK_TRUE,
         // .wideLines = VK_TRUE,
         .samplerAnisotropy = VK_TRUE,
+        .shaderInt64 = VK_TRUE,
     };
+
+    VkPhysicalDeviceVulkan11Features enabledVk11Features{
+        .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES,
+        .shaderDrawParameters = VK_TRUE,
+    };
+
     VkPhysicalDeviceVulkan12Features enabledVk12Features{
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES,
+        .pNext = &enabledVk11Features,
         .descriptorIndexing = true,
         .shaderSampledImageArrayNonUniformIndexing = true,
         .descriptorBindingVariableDescriptorCount = true,
@@ -460,7 +468,7 @@ void Context::init() {
         .synchronization2 = true,
         .dynamicRendering = true,
     };
-    const VkPhysicalDeviceVulkan14Features enabledVk14Features{
+    VkPhysicalDeviceVulkan14Features enabledVk14Features{
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_4_FEATURES,
         .pNext = &enabledVk13Features,
         .maintenance5 = VK_TRUE,
