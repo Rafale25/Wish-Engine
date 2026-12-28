@@ -617,10 +617,20 @@ void Context::init() {
         .format = SLANG_SPIRV,
         .profile = m_slangGlobalSession->findProfile("spirv_1_4")
     } })};
-    auto slangOptions{ std::to_array<slang::CompilerOptionEntry>({ {
-        slang::CompilerOptionName::EmitSpirvDirectly,
-        {slang::CompilerOptionValueKind::Int, 1}
-    } })};
+    auto slangOptions{ std::to_array<slang::CompilerOptionEntry>({
+        {
+            slang::CompilerOptionName::EmitSpirvDirectly,
+            {slang::CompilerOptionValueKind::Int, 1}
+        },
+        {
+            .name = slang::CompilerOptionName::DisableWarning,
+            .value = { .kind = slang::CompilerOptionValueKind::String, .stringValue0 = "41012" }
+        }
+    })};
+
+    slang::CompilerOptionEntry opt{
+    .name = slang::CompilerOptionName::DisableWarning,
+    .value = { .kind = slang::CompilerOptionValueKind::String, .stringValue0 = "41012" } };
 
     // TODO: should probably not be hardcoded
     // const std::vector<const char*> searchPaths = { "./src/shaders" };

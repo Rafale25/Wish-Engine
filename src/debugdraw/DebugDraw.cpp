@@ -3,7 +3,7 @@
 #include "Context.hpp"
 #include "GraphicsPipelineBuilder.hpp"
 #include <glm/gtc/constants.hpp>
-#include <vulkan/vulkan.h>
+#include <vulkan/vulkan_core.h>
 
 static inline int32_t packColor(uint8_t r, uint8_t g, uint8_t b) {
     return (r << 16 | g << 8 | b);

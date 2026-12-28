@@ -71,12 +71,12 @@ void Texture::createCubemap(VkFormat format, uint32_t width, uint32_t height, Vk
     vkCreateImageView(ctx.getDevice(), &imageViewCI, nullptr, &imageView);
 }
 
-void Texture::createSampler(VkFilter minFilter, VkFilter magFilter) {
+void Texture::createSampler(VkFilter minFilter, VkFilter magFilter, VkSamplerMipmapMode mipmapMode) {
     VkSamplerCreateInfo samplerCI{
         .sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO,
         .magFilter = magFilter,
         .minFilter = minFilter,
-        .mipmapMode = VK_SAMPLER_MIPMAP_MODE_LINEAR,
+        .mipmapMode = mipmapMode,
         .anisotropyEnable = VK_TRUE,
         .maxAnisotropy = 8.0f, // 8 is a widely supported value for max anisotropy
         .maxLod = 1.0f, // numLevels

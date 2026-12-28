@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Pipeline.hpp"
-#include <vulkan/vulkan.h>
 #include <string>
 #include <vector>
 

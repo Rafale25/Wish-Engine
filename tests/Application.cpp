@@ -43,11 +43,11 @@ App::App() {
     m_cubemap.createFromFileCubemap(paths);
     m_cubemap.createSampler();
 
-    m_descriptorSetCubemap.create(0, 1);
-    m_descriptorSetCubemap.addTexture(m_cubemap.sampler, m_cubemap.imageView);
+    // m_descriptorSetCubemap.create(0, 1);
+    // m_descriptorSetCubemap.addTexture(m_cubemap.sampler, m_cubemap.imageView);
 
-    m_descriptorSet.create(0, 1);
-    int32_t _textureIndex = m_descriptorSet.addTexture(gigachad.sampler, gigachad.imageView);
+    // m_descriptorSet.create(0, 1);
+    // int32_t _textureIndex = m_descriptorSet.addTexture(gigachad.sampler, gigachad.imageView);
 
 
     Geometry::cube(m_cubemapBufferVertex, glm::vec3(100.0f), glm::vec3(0.0f));
