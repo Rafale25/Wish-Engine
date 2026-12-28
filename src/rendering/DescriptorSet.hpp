@@ -72,8 +72,6 @@ public:
     void writeTexture(uint32_t binding, uint32_t index, VkImageView imageView);
     void writeSampler(uint32_t binding, uint32_t index, VkSampler sampler);
 
-    // int32_t addTexture(VkSampler sampler, VkImageView imageView);
-    // int32_t addTexture(const Texture& texture);
     void bind(VkCommandBuffer cb, VkPipelineLayout pipelineLayout);
 
     VkDescriptorSetLayout getLayout() const { return m_descriptorSetLayout; }
@@ -83,5 +81,4 @@ private:
     VkDescriptorSetLayout m_descriptorSetLayout{ VK_NULL_HANDLE };
     VkDescriptorSet m_descriptorSet{ VK_NULL_HANDLE };
     std::vector<VkDescriptorImageInfo> m_imageDescriptors;
-    // uint32_t m_binding{};
 };
