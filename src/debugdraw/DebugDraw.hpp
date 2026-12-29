@@ -27,9 +27,9 @@ public:
     void drawSphere(const glm::vec3& center, float radius = 1.0f, const glm::vec3& color = DEFAULT_COLOR);
     void drawFrustum(const glm::mat4& view_projection, const glm::vec3& color = DEFAULT_COLOR);
 
-    void draw(VkCommandBuffer cb, const glm::mat4& view_projection);
+    void draw(VkCommandBuffer cb, const glm::mat4& view_projection, VkImage image = nullptr, VkImageView imageView = nullptr);
     void flush();
-    void drawAndFlush(VkCommandBuffer cb, const glm::mat4& view_projection);
+    void drawAndFlush(VkCommandBuffer cb, const glm::mat4& view_projection, VkImage image = nullptr, VkImageView imageView = nullptr);
 
     static DebugDraw& instance() {
         static DebugDraw instance;

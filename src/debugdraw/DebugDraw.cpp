@@ -130,7 +130,7 @@ void DebugDraw::drawSphere(const glm::vec3 &center, float radius, const glm::vec
 //     drawLine(points[7], points[6], color);
 // }
 
-void DebugDraw::draw(VkCommandBuffer cb, const glm::mat4& view_projection) {
+void DebugDraw::draw(VkCommandBuffer cb, const glm::mat4& view_projection, VkImage image, VkImageView imageView) {
     if (m_vertices.size() < 2)
         return;
 
@@ -143,13 +143,13 @@ void DebugDraw::draw(VkCommandBuffer cb, const glm::mat4& view_projection) {
 
     const auto& ctx = Context::instance();
 
+    if (image == nullptr) image = ctx.getSwapchainImage();
+    if (imageView == nullptr) imageView = ctx.getSwapchainImageView();
+
     auto pass = RenderPass()
         .defaultViewportScissor()
-        .color(
-            ctx.getSwapchainImage(),
-            ctx.getSwapchainImageView())
-        .depth(
-            ctx.getDepthTexture());
+        .color(image, imageView)
+        .depth(ctx.getDepthTexture());
 
     pass.execute([&]() {
         vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipeline.pipeline);
@@ -168,7 +168,7 @@ void DebugDraw::flush() {
     m_vertices.clear();
 }
 
-void DebugDraw::drawAndFlush(VkCommandBuffer cb, const glm::mat4& view_projection) {
-    draw(cb, view_projection);
+void DebugDraw::drawAndFlush(VkCommandBuffer cb, const glm::mat4& view_projection, VkImage image, VkImageView imageView) {
+    draw(cb, view_projection, image, imageView);
     flush();
 }
