@@ -65,20 +65,20 @@ void Context::cursorPositionCallback(GLFWwindow* window, double x, double y)
     ctx->m_mouseX = x;
     ctx->m_mouseY = y;
 
-    // if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
-    //     ctx->currentView().onMouseDrag(x, y, ctx->m_mouseDeltaX, ctx->m_mouseDeltaY);
-    // }
+    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
+        ctx->currentView().onMouseDrag(x, y, ctx->m_mouseDeltaX, ctx->m_mouseDeltaY);
+    }
 }
 
-// void Context::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
-// {
-//     Context* ctx = (Context*)glfwGetWindowUserPointer(window);
+void Context::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
+{
+    Context* ctx = (Context*)glfwGetWindowUserPointer(window);
 
-//     if (action == GLFW_PRESS)
-//         ctx->currentView().onMousePress(ctx->m_mouseX, ctx->m_mouseY, button);
-//     else if (action == GLFW_RELEASE)
-//         ctx->currentView().onMouseRelease(ctx->m_mouseX, ctx->m_mouseY, button);
-// }
+    if (action == GLFW_PRESS)
+        ctx->currentView().onMousePress(ctx->m_mouseX, ctx->m_mouseY, button);
+    else if (action == GLFW_RELEASE)
+        ctx->currentView().onMouseRelease(ctx->m_mouseX, ctx->m_mouseY, button);
+}
 
 void Context::framebufferSizeCallback(GLFWwindow* window, int width, int height) {
     Context* ctx = (Context*)glfwGetWindowUserPointer(window);
@@ -87,7 +87,6 @@ void Context::framebufferSizeCallback(GLFWwindow* window, int width, int height)
 
     ctx->m_framebufferWidth = width;
     ctx->m_framebufferHeight = height;
-    // ctx->currentView().onResize(width, height);
     ctx->currentView().onResize(width, height);
 }
 
@@ -187,7 +186,7 @@ void Context::initWindow() {
     }
 
     glfwSetKeyCallback(window, keyCallback);
-    // glfwSetMouseButtonCallback(window, mouse_button_callback);
+    glfwSetMouseButtonCallback(window, mouseButtonCallback);
     glfwSetCursorPosCallback(window, cursorPositionCallback);
     glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
 
