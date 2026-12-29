@@ -86,16 +86,16 @@ void RenderPass::beginRendering() {
         VkViewport vp{
             .x = 0.0f,
             // .y = 0.0f,
-            .y = static_cast<float>(ctx.height()),  // Start at bottom
-            .width = static_cast<float>(ctx.width()),
-            // .height = static_cast<float>(ctx.height()),
-            .height = -static_cast<float>(ctx.height()),
+            .y = static_cast<float>(m_height),  // Start at bottom
+            .width = static_cast<float>(m_width),
+            // .height = static_cast<float>(m_height),
+            .height = -static_cast<float>(m_height),
             .minDepth = 0.0f,
             .maxDepth = 1.0f
         };
         VkRect2D scissor{ .extent{
-            .width = static_cast<uint32_t>(ctx.width()),
-            .height = static_cast<uint32_t>(ctx.height()) }
+            .width = m_width,
+            .height = m_height }
         };
         vkCmdSetViewport(cb, 0, 1, &vp);
         vkCmdSetScissor(cb, 0, 1, &scissor);

@@ -199,20 +199,24 @@ Pipeline GraphicsPipelineBuilder::build() {
         .depthCompareOp = m_compareOp
     };
 
+    uint32_t colorAttachmentCount = m_colorAttachmentFormats.size();
+
     VkPipelineRenderingCreateInfo renderingCI{
         .sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO,
-        .colorAttachmentCount = static_cast<uint32_t>(m_colorAttachmentFormats.size()),
+        .colorAttachmentCount = colorAttachmentCount,
         .pColorAttachmentFormats = m_colorAttachmentFormats.data(),
         .depthAttachmentFormat = m_depthAttachmentFormat
     };
 
-    VkPipelineColorBlendAttachmentState blendAttachment{
-        .colorWriteMask = m_colorWriteMask
-    };
+    std::vector<VkPipelineColorBlendAttachmentState> blendAttachments(
+        colorAttachmentCount,
+        { .colorWriteMask = m_colorWriteMask }
+    );
+
     VkPipelineColorBlendStateCreateInfo colorBlendState{
         .sType = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO,
-        .attachmentCount = 1,
-        .pAttachments = &blendAttachment
+        .attachmentCount = static_cast<uint32_t>(blendAttachments.size()),
+        .pAttachments = blendAttachments.data()
     };
     VkPipelineRasterizationStateCreateInfo rasterizationState{
         .sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO,
