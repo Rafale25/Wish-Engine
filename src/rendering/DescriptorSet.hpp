@@ -71,6 +71,7 @@ public:
 
     void writeTexture(uint32_t binding, uint32_t index, VkImageView imageView);
     void writeSampler(uint32_t binding, uint32_t index, VkSampler sampler);
+    void writeCombined(uint32_t binding, uint32_t index, VkImageView imageView, VkSampler sampler);
 
     void bind(VkCommandBuffer cb, VkPipelineLayout pipelineLayout);
 

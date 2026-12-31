@@ -3,8 +3,16 @@
 #include <vulkan/vulkan_core.h>
 #include <vk_mem_alloc.h>
 
+// struct TextureCI {
+//     VkFormat format;
+//     uint32_t width;
+//     uint32_t height;
+//     VkImageUsageFlags imageUsageFlags;
+//     VkImageAspectFlags viewAspectMask;
+// };
+
 struct Texture {
-    void create(VkFormat format, uint32_t width, uint32_t height, VkImageUsageFlags imageUsageFlags, VkImageAspectFlags viewAspectMask);
+    void create(VkFormat format, uint32_t width, uint32_t height, VkImageUsageFlags imageUsageFlags, VkImageAspectFlags viewAspectMask, uint32_t layerCount = 1, VkImageViewType viewType = VK_IMAGE_VIEW_TYPE_2D);
     void createCubemap(VkFormat format, uint32_t width, uint32_t height, VkImageUsageFlags imageUsageFlags, VkImageAspectFlags viewAspectMask);
     void createFromFile(const char* path);
     void createFromFileCubemap(const char* path[6]);

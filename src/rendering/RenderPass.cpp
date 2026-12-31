@@ -102,7 +102,7 @@ void RenderPass::beginRendering() {
     }
 }
 
-void RenderPass::endRendering() {
+void RenderPass::endRendering() const {
     vkCmdEndRendering(Context::instance().getCommandBuffer());
 }
 

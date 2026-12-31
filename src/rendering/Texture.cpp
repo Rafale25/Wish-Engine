@@ -4,7 +4,7 @@
 #include "Logger.hpp"
 #include "stb_image.h"
 
-void Texture::create(VkFormat format, uint32_t width, uint32_t height, VkImageUsageFlags imageUsageFlags, VkImageAspectFlags viewAspectMask) {
+void Texture::create(VkFormat format, uint32_t width, uint32_t height, VkImageUsageFlags imageUsageFlags, VkImageAspectFlags viewAspectMask, uint32_t layerCount, VkImageViewType viewType) {
     const Context& ctx = Context::instance();
 
     imageCI = {
@@ -13,7 +13,7 @@ void Texture::create(VkFormat format, uint32_t width, uint32_t height, VkImageUs
         .format = format,
         .extent{.width = width, .height = height, .depth = 1},
         .mipLevels = 1,
-        .arrayLayers = 1,
+        .arrayLayers = layerCount,
         .samples = VK_SAMPLE_COUNT_1_BIT,
         .tiling = VK_IMAGE_TILING_OPTIMAL,
         .usage = imageUsageFlags,
@@ -30,9 +30,15 @@ void Texture::create(VkFormat format, uint32_t width, uint32_t height, VkImageUs
     imageViewCI = {
         .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
         .image = image,
-        .viewType = VK_IMAGE_VIEW_TYPE_2D,
+        .viewType = viewType,
         .format = format,
-        .subresourceRange{ .aspectMask = viewAspectMask, .levelCount = 1, .layerCount = 1 }
+        .subresourceRange{
+            .aspectMask = viewAspectMask,
+            .baseMipLevel = 0,
+            .levelCount = 1,
+            .baseArrayLayer = 0,
+            .layerCount = layerCount,
+        }
     };
     vkCreateImageView(ctx.getDevice(), &imageViewCI, nullptr, &imageView);
 }

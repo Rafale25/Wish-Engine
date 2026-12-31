@@ -92,7 +92,7 @@ public:
     RenderPass& defaultViewportScissor();
 
     void beginRendering();
-    void endRendering();
+    void endRendering() const;
     void execute(std::function<void()> func);
 
 private:

@@ -96,6 +96,26 @@ void DescriptorSet::writeSampler(uint32_t binding, uint32_t index, VkSampler sam
     vkUpdateDescriptorSets(Context::instance().getDevice(), 1, &writeDescSet, 0, nullptr);
 }
 
+void DescriptorSet::writeCombined(uint32_t binding, uint32_t index, VkImageView imageView, VkSampler sampler) {
+    VkDescriptorImageInfo imageDescriptor {
+        .sampler = sampler,
+        .imageView = imageView,
+        .imageLayout = VK_IMAGE_LAYOUT_GENERAL,
+    };
+
+    VkWriteDescriptorSet writeDescSet{
+        .sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+        .dstSet = m_descriptorSet,
+        .dstBinding = binding,
+        .dstArrayElement = index,
+        .descriptorCount = 1,
+        .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+        .pImageInfo = &imageDescriptor
+    };
+
+    vkUpdateDescriptorSets(Context::instance().getDevice(), 1, &writeDescSet, 0, nullptr);
+}
+
 void DescriptorSet::bind(VkCommandBuffer cb, VkPipelineLayout pipelineLayout) {
     vkCmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelineLayout, 0, 1, &m_descriptorSet, 0, nullptr);
 }

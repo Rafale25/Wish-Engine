@@ -17,7 +17,7 @@ void UniformBuffer::upload(const void* data, size_t size) {
     memcpy(m_shaderDataBuffers[frameIndex].allocationInfo.pMappedData, data, size);
 }
 
-void UniformBuffer::pushConstant(VkPipelineLayout pipelineLayout, VkShaderStageFlagBits shaderStages) {
+void UniformBuffer::pushConstant(VkPipelineLayout pipelineLayout, VkShaderStageFlagBits shaderStages) const {
     const auto& ctx = Context::instance();
     vkCmdPushConstants(
         ctx.getCommandBuffer(),
@@ -25,6 +25,10 @@ void UniformBuffer::pushConstant(VkPipelineLayout pipelineLayout, VkShaderStageF
         shaderStages,
         0, sizeof(VkDeviceAddress),
         &m_shaderDataBuffers[ctx.getFrameIndex()].deviceAddress);
+}
+
+VkDeviceAddress UniformBuffer::getAddress() const {
+    return m_shaderDataBuffers[Context::instance().getFrameIndex()].deviceAddress;
 }
 
 void UniformBuffer::destroy() {
