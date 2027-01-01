@@ -78,7 +78,7 @@ void RenderPass::beginRendering() {
         .layerCount = 1,
         .colorAttachmentCount = static_cast<uint32_t>(m_colorAttachments.size()),
         .pColorAttachments = m_colorAttachments.data(),
-        .pDepthAttachment = &m_depthAttachment
+        .pDepthAttachment = m_depthAttachment.imageView ? &m_depthAttachment : nullptr
     };
     vkCmdBeginRendering(cb, &renderingInfo);
 

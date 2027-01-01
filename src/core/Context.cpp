@@ -458,6 +458,7 @@ void Context::init() {
         .pNext = &enabledVk11Features,
         .descriptorIndexing = true,
         .shaderSampledImageArrayNonUniformIndexing = true,
+        .descriptorBindingPartiallyBound = true,
         .descriptorBindingVariableDescriptorCount = true,
         .runtimeDescriptorArray = true,
         .bufferDeviceAddress = true,
@@ -717,6 +718,29 @@ void Context::beginRendering() {
         .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT
     };
     chk(vkBeginCommandBuffer(m_currentCommandBuffer, &cbBI));
+
+
+
+    VkImageMemoryBarrier2 barrierAcquire{
+        .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2,
+        .srcStageMask  = VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT, // same stage the acquire semaphore waits on
+        .srcAccessMask = 0,
+        .dstStageMask  = VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT,
+        .dstAccessMask = VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT,
+        .oldLayout = VK_IMAGE_LAYOUT_UNDEFINED,   // previous contents don't matter
+        .newLayout = VK_IMAGE_LAYOUT_GENERAL,
+        .image = m_swapchainImages[m_imageIndex],
+        .subresourceRange{ .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT, .levelCount = 1, .layerCount = 1 }
+    };
+    VkDependencyInfo dep{
+        .sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO,
+        .imageMemoryBarrierCount = 1,
+        .pImageMemoryBarriers = &barrierAcquire
+    };
+
+    vkCmdPipelineBarrier2(m_currentCommandBuffer, &dep);
+
+
 
     imguiBeginRendering();
 }
