@@ -19,6 +19,8 @@ struct DebugDrawShaderData {
 
 class DebugDraw {
 public:
+    void init(VkFormat colorFormat = VK_FORMAT_UNDEFINED, VkFormat depthFormat = VK_FORMAT_UNDEFINED);
+
     void drawLine(const glm::vec3& a, const glm::vec3& b, const glm::vec3& color = DEFAULT_COLOR);
     void drawRay(const glm::vec3& start, const glm::vec3& v, const glm::vec3& color = DEFAULT_COLOR);
     void drawCube(const glm::vec3 &center, float size = 1.0f, const glm::vec3 &color = DEFAULT_COLOR);

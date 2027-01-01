@@ -32,6 +32,25 @@ DebugDraw::DebugDraw() {
         .build();
 }
 
+void DebugDraw::init(VkFormat colorFormat, VkFormat depthFormat) {
+    colorFormat = colorFormat == VK_FORMAT_UNDEFINED ? Context::SWAPCHAIN_IMAGE_FORMAT : colorFormat;
+    depthFormat = depthFormat == VK_FORMAT_UNDEFINED ? Context::instance().getDepthImageFormat() : depthFormat;
+
+    m_pipeline.destroy();
+    m_pipeline = GraphicsPipelineBuilder{}
+        .setShaders("debugDraw", SHADERS_PATH "debugdraw.slang")
+        .addColorAttachmentFormat(colorFormat)
+        .setDepthAttachmentFormat(depthFormat)
+        .addVertexBinding(0, sizeof(DebugDrawVertex))
+        .addVertexAttribute(0, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(DebugDrawVertex, pos))
+        .addVertexAttribute(1, 0, VK_FORMAT_R32_SINT,         offsetof(DebugDrawVertex, color))
+        .setTopology(VK_PRIMITIVE_TOPOLOGY_LINE_LIST)
+        .setCullMode(VK_CULL_MODE_NONE)
+        // .setPolygonMode(VK_POLYGON_MODE_LINE)
+        // .addDynamic(VK_DYNAMIC_STATE_LINE_WIDTH)
+        .build();
+}
+
 // DebugDraw::~DebugDraw() {
 // }
 
